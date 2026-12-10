@@ -1,21 +1,6 @@
 [
   {
-    "type": "digits_with_separators",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "digits",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "exponent",
+    "type": "char_literal",
     "named": true,
     "fields": {},
     "children": {
@@ -23,75 +8,15 @@
       "required": true,
       "types": [
         {
-          "type": "digits",
+          "type": "char_content",
+          "named": true
+        },
+        {
+          "type": "escape_sequence",
           "named": true
         }
       ]
     }
-  },
-  {
-    "type": "float_literal",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "digits_with_separators",
-          "named": true
-        },
-        {
-          "type": "exponent",
-          "named": true
-        },
-        {
-          "type": "float_suffix",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "float_suffix",
-    "named": true,
-    "fields": {}
-  },
-  {
-    "type": "int_literal",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": true,
-      "required": true,
-      "types": [
-        {
-          "type": "binary_digits",
-          "named": true
-        },
-        {
-          "type": "digits_with_separators",
-          "named": true
-        },
-        {
-          "type": "hex_digits",
-          "named": true
-        },
-        {
-          "type": "int_suffix",
-          "named": true
-        },
-        {
-          "type": "octal_digits",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "int_suffix",
-    "named": true,
-    "fields": {}
   },
   {
     "type": "source_file",
@@ -104,6 +29,25 @@
       "types": [
         {
           "type": "valueExpression",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "string_literal",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "escape_sequence",
+          "named": true
+        },
+        {
+          "type": "string_content",
           "named": true
         }
       ]
@@ -141,119 +85,47 @@
     }
   },
   {
+    "type": "\"",
+    "named": false
+  },
+  {
     "type": "'",
     "named": false
   },
   {
-    "type": ".",
-    "named": false
-  },
-  {
-    "type": "0b",
-    "named": false
-  },
-  {
-    "type": "0o",
-    "named": false
-  },
-  {
-    "type": "0x",
-    "named": false
-  },
-  {
-    "type": "binary_digits",
+    "type": "char_content",
     "named": true
   },
   {
-    "type": "char_literal",
+    "type": "escape_sequence",
     "named": true
-  },
-  {
-    "type": "digits",
-    "named": true
-  },
-  {
-    "type": "f32",
-    "named": false
-  },
-  {
-    "type": "f64",
-    "named": false
   },
   {
     "type": "false",
     "named": false
   },
   {
-    "type": "hex_digits",
+    "type": "float_literal",
     "named": true
-  },
-  {
-    "type": "i16",
-    "named": false
-  },
-  {
-    "type": "i32",
-    "named": false
-  },
-  {
-    "type": "i64",
-    "named": false
-  },
-  {
-    "type": "i8",
-    "named": false
   },
   {
     "type": "identifier",
     "named": true
   },
   {
-    "type": "iptr",
-    "named": false
-  },
-  {
-    "type": "isize",
-    "named": false
+    "type": "int_literal",
+    "named": true
   },
   {
     "type": "null",
     "named": false
   },
   {
-    "type": "octal_digits",
-    "named": true
-  },
-  {
-    "type": "string_literal",
+    "type": "string_content",
     "named": true
   },
   {
     "type": "true",
-    "named": false
-  },
-  {
-    "type": "u16",
-    "named": false
-  },
-  {
-    "type": "u32",
-    "named": false
-  },
-  {
-    "type": "u64",
-    "named": false
-  },
-  {
-    "type": "u8",
-    "named": false
-  },
-  {
-    "type": "uptr",
-    "named": false
-  },
-  {
-    "type": "usize",
     "named": false
   }
 ]
