@@ -80,7 +80,7 @@ export default grammar({
         optional(int_suffix)
         )),
 
-        float_literal: $ => token(choice(
+        float_literal: _ => token(choice(
             seq(fractional_digits, optional(exponent), optional(float_suffix)), 
             seq(separated_decimal_digits, exponent, optional(float_suffix)),
             seq(separated_decimal_digits, float_suffix),
@@ -92,13 +92,13 @@ export default grammar({
 
         blockStatement: $ => seq(optional("unsafe"), "{", repeat($.statement), "}"),
 
-        breakStatement: $ => seq("break", ";"),
+        breakStatement: _ => seq("break", ";"),
 
-        continueStatement: $ => seq("continue", ";"),
+        continueStatement: _ => seq("continue", ";"),
 
         deferStatement: $ => seq("defer", $.blockStatement, ";"),
 
-        emptyStatement: $ => ";",
+        emptyStatement: _ => ";",
 
         expressionStatement: $ => seq($.expression, ";"),
 
